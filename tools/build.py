@@ -44,5 +44,5 @@ for d in sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswit
 items = ''.join(
     f'<li><b>{html.escape(app)}</b>: ' + ', '.join(f'<a href="{app}/{n}/">{html.escape(t)}</a>' for n, t in docs) + '</li>'
     for app, docs in apps)
-(ROOT / 'index.html').write_text(PAGE.format(title='App policies', body=f'<h1>App policies and terms</h1><ul>{items}</ul>'))
+(ROOT / 'index.html').write_text(PAGE.format(title='App policies', body=f'<h1>App policies and terms</h1><ul>{items}</ul><p>The apps: <a href="https://zhukovskyi.space/apps/">zhukovskyi.space/apps</a></p>'))
 print('built', [a for a, _ in apps])
